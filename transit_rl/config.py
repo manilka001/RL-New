@@ -195,7 +195,7 @@ REWARD_MODE = "dense"  # ASSUMPTION
 # ASSUMPTION: preserve the former fleet coefficient as alpha and the former
 # lambda default. S_t, O_t and C_t are all in [0, 1]; alpha and lambda control
 # the cost tradeoffs. Defaults are not calibrated by performance experiments.
-OPERATOR_COST_ALPHA = 0.3
+OPERATOR_COST_ALPHA = 0.6
 TRANSITION_PENALTY_LAMBDA = 0.3
 
 # Invalid actions are always masked; if one is nevertheless submitted the

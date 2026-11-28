@@ -1,0 +1,206 @@
+OD DEMAND & MANDL NETWORK ANALYSIS REPORT
+Generated : 2026-11-28 08:24:23
+Project   : D:\academic\Y4 S1\research\RL-New
+OD input  : D:\academic\Y4 S1\research\RL-New\transit_rl\data\input\od
+Links     : D:\academic\Y4 S1\research\RL-New\transit_rl\data\input\mandl_links.csv
+Input files are only read, never modified.
+
+==============================================================================
+1. CSV STRUCTURE INSPECTION
+==============================================================================
+  - 15x15: bare matrix, no labels: hours 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23
+
+Stops are numbered 1..15 by position (row i / column j = stop i+1 / j+1), after checking any labels present in the files.
+
+==============================================================================
+2. DATA VALIDATION
+==============================================================================
+Files present: 24/24
+Parsed with expected 15x15 dimensions: 24/24
+No validation problems: all matrices are numeric, finite, non-negative and consistently numbered.
+
+Diagonal (origin == destination) inspection
+-------------------------------------------
+hour     diag sum  non-zero diag cells   total demand  diag % of total
+   0         0.00                    0          456.0            0.00%
+   1         0.00                    0          303.0            0.00%
+   2         0.00                    0          304.0            0.00%
+   3         0.00                    0          301.0            0.00%
+   4         0.00                    0          618.0            0.00%
+   5         0.00                    0          1,880            0.00%
+   6         0.00                    0          5,450            0.00%
+   7         0.00                    0         11,676            0.00%
+   8         0.00                    0         15,569            0.00%
+   9         0.00                    0         10,896            0.00%
+  10         0.00                    0          7,781            0.00%
+  11         0.00                    0          7,792            0.00%
+  12         0.00                    0          8,564            0.00%
+  13         0.00                    0          8,564            0.00%
+  14         0.00                    0          8,569            0.00%
+  15         0.00                    0         10,123            0.00%
+  16         0.00                    0         14,012            0.00%
+  17         0.00                    0         15,570            0.00%
+  18         0.00                    0         13,235            0.00%
+  19         0.00                    0          8,565            0.00%
+  20         0.00                    0          6,221            0.00%
+  21         0.00                    0          4,669            0.00%
+  22         0.00                    0          2,807            0.00%
+  23         0.00                    0          1,245            0.00%
+All diagonal values are zero.
+
+==============================================================================
+3. DEMAND ANALYSIS
+==============================================================================
+Global colour scale used for all hourly heatmaps: 0 .. 1,163
+Hours analysed: 24/24
+
+3.1 Temporal profile
+--------------------
+  - Total daily demand (all cells): 165,170
+  - Peak hour 17:00 = 15,570 (9.4% of the day)
+  - Lowest hour 03:00 = 301.0; peak / lowest ratio = 51.73
+  - Three highest hours: 17:00, 08:00, 16:00 = 27.3% of daily demand (uniform would be 12.5%)
+  - Local peaks at or above the mean: 08:00, 12:00, 17:00
+
+3.2 Sparsity and value distribution
+-----------------------------------
+  - Active off-diagonal OD pairs per hour: min 101, mean 159.0, max 172 of 210
+  - Pairs with demand in at least one hour: 172/210
+  - Zero cells over all analysed hours (off-diagonal): 24.3%
+  - Non-zero values: min 1.00, median 13.0, mean 43.3, max 1,163; values are integer-valued
+
+3.3 OD-pair concentration
+-------------------------
+  - Top 10 pairs = 36.5% of daily demand (uniform demand would give 4.8%)
+  - Top 10% of pairs (21) = 54.2% of daily demand; Gini coefficient across pairs = 0.700
+
+  rank      OD      daily   % day  peak hr  peak val  max % of an hour hrs active
+     1   10->6      9,181   5.56%    17:00     1,163             7.47%         24
+     2   6->10      9,157   5.54%    08:00     1,152             7.40%         24
+     3  11->10      6,555   3.97%    08:00     997.0             6.40%         24
+     4  10->11      6,354   3.85%    17:00     993.0             6.38%         24
+     5  10->13      5,402   3.27%    17:00     714.0             4.93%         24
+     6  13->10      5,122   3.10%    08:00     749.0             4.81%         24
+     7   7->10      4,650   2.82%    08:00     652.0             4.29%         24
+     8   10->7      4,648   2.81%    17:00     704.0             4.52%         24
+     9   8->10      4,576   2.77%    08:00     649.0             4.37%         24
+    10   10->8      4,575   2.77%    17:00     622.0             4.10%         24
+
+3.4 Stop-level concentration
+----------------------------
+  - Largest origins (share of daily originating demand): stop 10 (26.5%), stop 6 (12.0%), stop 1
+    (8.5%)
+  - Largest destinations (share of daily arriving demand): stop 10 (26.4%), stop 6 (11.9%), stop 1
+    (8.5%)
+  - Stops that never originate demand: [15]; never receive demand: [15]
+
+3.5 Structure of the hourly matrices
+------------------------------------
+  - Symmetry (corr. of matrix with its transpose, off-diagonal): daily 0.999; per hour 0.612 ..
+    0.995
+  - Cosine similarity of each hour's OD pattern to the daily-mean pattern: min 0.9179, mean 0.9833
+    (1.0 = identical spatial pattern)
+  - Largest shift of any single OD cell's share between an hour and the whole day: 2.5307 percentage
+    points
+
+==============================================================================
+4. NETWORK CONNECTIVITY (MANDL_LINKS.CSV)
+==============================================================================
+  - 2 comment line(s) skipped: # Mandl's Swiss network: 15 stops, 21 undirected links, travel time
+    in minutes. | # Each link is usable in both directions (LINKS_ARE_BIDIRECTIONAL = True).
+  - links file: 22 data rows x 3 columns after removing comments
+  - header row detected: ['from_stop', 'to_stop', 'travel_time']
+  - edge list: source='from_stop', target='to_stop', weight='travel_time'
+  - links are NOT all listed in both directions. Path analysis treats links as bidirectional (usual
+    for the Mandl network); the strictly-directed interpretation is reported separately.
+
+4.1 Structure
+-------------
+  - Stops appearing in the links file: 15/15; missing: none
+  - Unique undirected links: 21; directed links as listed: 21; every link listed in both directions:
+    False (the standard Mandl benchmark has 15 nodes and 21 links)
+  - Isolated stops (degree 0): none
+  - Connected (treating links as bidirectional): True; components: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+    11, 12, 13, 14, 15]
+  - Strongly connected if links are strictly directed: False
+  - Degrees: 1:1, 2:4, 3:2, 4:4, 5:2, 6:4, 7:2, 8:3, 9:1, 10:5, 11:3, 12:2, 13:3, 14:2, 15:4
+  - Network diameter: 6 hops; mean shortest path over all 210 pairs = 2.63 hops; largest cheapest-
+    path cost = 33.0
+
+4.2 Do positive-demand OD pairs have a path?
+--------------------------------------------
+  - OD pairs with positive daily demand: 172; without any path (undirected): 0 (0.00% of daily
+    demand)
+  - Without a path under strictly directed links: 113 pairs (57.80% of demand)
+
+4.3 Direct links vs. paths through intermediate stops (demand pairs, fewest hops)
+---------------------------------------------------------------------------------
+  path type                 pairs  % pairs  daily demand  % demand
+  direct link                  34    19.8%        73,152     44.3%
+  1 intermediate stop          56    32.6%        51,021     30.9%
+  2 intermediate stops         40    23.3%        22,409     13.6%
+  3+ intermediate stops        42    24.4%        18,588     11.3%
+  no path                       0     0.0%          0.00      0.0%
+  - Mean hops: all reachable pairs 2.63; demand pairs 2.58; demand-weighted 1.96; top-10 pairs 1.20
+  - Rank correlation between pair demand and hop distance: -0.401 (positive = busier pairs need
+    longer paths)
+
+4.4 Top 10 OD pairs and their cheapest paths
+--------------------------------------------
+  #1  10->6  demand     9,181  1 intermediate stop    cost    10.0  path 10-8-6
+  #2   6->10 demand     9,157  1 intermediate stop    cost    10.0  path 6-8-10
+  #3  11->10 demand     6,555  direct link            cost    5.00  path 11-10
+  #4  10->11 demand     6,354  direct link            cost    5.00  path 10-11
+  #5  10->13 demand     5,402  direct link            cost    10.0  path 10-13
+  #6  13->10 demand     5,122  direct link            cost    10.0  path 13-10
+  #7   7->10 demand     4,650  direct link            cost    7.00  path 7-10
+  #8  10->7  demand     4,648  direct link            cost    7.00  path 10-7
+  #9   8->10 demand     4,576  direct link            cost    8.00  path 8-10
+  #10 10->8  demand     4,575  direct link            cost    8.00  path 10-8
+
+4.5 Link load (all-or-nothing assignment of daily demand to cheapest paths)
+---------------------------------------------------------------------------
+  - Most loaded links: 8-10 (15.1% of link-load), 6-8 (14.8% of link-load), 3-6 (10.1% of link-load)
+  - Links carrying no cheapest-path demand: none
+  (This is a diagnostic of where demand concentrates, not a transit assignment model.)
+
+==============================================================================
+5. FINDINGS AND POTENTIAL DATA-GENERATION ISSUES
+==============================================================================
+Every statement below is computed from the data above; thresholds are set in the CONFIGURATION block.
+  - Peak hour (17:00) carries 51.7x the demand of the lowest hour (03:00); local peaks at 08, 12,
+    17.
+  - Demand is highly concentrated: the top 10 OD pairs hold 36.5% of daily demand vs 4.8% under
+    uniform demand (Gini 0.70). A few OD pairs may dominate the reward signal.
+  - The spatial pattern changes across hours (cosine similarity to daily pattern between 0.918 and
+    0.998).
+  - Daily flows are almost perfectly symmetric (correlation with transpose 0.999), but individual
+    hours are less so (0.612..0.995); check which hours deviate before concluding anything about
+    directional flows.
+  - Stops without any originating demand: [15]; without any arriving demand: [15].
+  - Stop 10 generates 26.5% of all trips (uniform = 6.7%): demand is hub-dominated.
+  - NETWORK: the graph is connected and every positive-demand OD pair has a path.
+  - NETWORK: if links are directed as listed, 113 demand pairs (57.8% of demand) lack a path.
+  - Only 44.3% of daily demand is between stops joined by a physical link; 55.7% needs a path
+    through intermediate stops (demand-weighted mean 1.96 hops). Routes must therefore be long or
+    overlapping to serve most demand directly.
+  - Busier OD pairs tend to be closer together (rank correlation -0.40); top-10 pairs average 1.20
+    hops vs 2.63 for all pairs.
+
+Limits of this analysis: it describes the demand matrices and network structure. It cannot by itself show that either one causes poor RL routes -- treat flagged items as hypotheses to test (e.g. re-run RL with a modified matrix or network).
+
+==============================================================================
+6. OUTPUT FILES
+==============================================================================
+  - results/od_analysis/hourly_heatmaps/od_heatmap_00.png ... od_heatmap_23.png
+  - results/od_analysis/24_hour_od_dashboard.png
+  - results/od_analysis/hourly_total_demand.png
+  - results/od_analysis/origin_demand_heatmap.png
+  - results/od_analysis/destination_demand_heatmap.png
+  - results/od_analysis/hourly_demand_distribution.png
+  - results/od_analysis/od_pair_concentration.png
+  - results/od_analysis/mandl_network_demand.png
+  - results/od_analysis/hourly_demand_summary.csv
+  - results/od_analysis/od_pair_demand_summary.csv
+  - results/od_analysis/od_demand_analysis_report.txt
