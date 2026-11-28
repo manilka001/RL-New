@@ -47,7 +47,7 @@ BASE_RANDOM_SEED = 2024
 # 2. NETWORK / DATA
 # =============================================================================
 NUM_STOPS = 15
-NUM_HOURS = 24
+NUM_HOURS = 4
 DATA_DIR = PACKAGE_DIR / "data" / "input"
 LINKS_FILENAME = "mandl_links.csv"          # columns: from_stop,to_stop,travel_time
 OD_SUBDIR = "od"
@@ -312,7 +312,7 @@ class ExperimentConfig:
     def od_file_number(self, step: int) -> int:
         """OD file number (= clock hour) used at episode step ``step`` (1-based)."""
         offset = self.od_start_file_hour - self.od_file_hour_base
-        return self.od_file_hour_base + (offset + step - 1) % self.num_hours
+        return self.od_file_hour_base + (offset + step - 1) % 24
 
     def od_file_numbers(self) -> list:
         """File numbers in episode order, e.g. [8, 9, ..., 23, 0, ..., 7]."""
@@ -354,7 +354,8 @@ class ExperimentConfig:
             (self.qtable_csv_od_mode in ("inline", "reference"), "bad QTABLE_CSV_OD_MODE"),
             (self.max_steps_per_hour >= 1, "max_steps_per_hour >= 1"),
             (self.input_stop_id_base in (0, 1), "input_stop_id_base must be 0 or 1"),
-            (self.od_file_hour_base <= self.od_start_file_hour < self.od_file_hour_base + self.num_hours,
+            (1 <= self.num_hours <= 24, "num_hours must be in [1, 24]"),
+            (self.od_file_hour_base <= self.od_start_file_hour < self.od_file_hour_base + 24,
              "OD_START_FILE_HOUR must be one of the OD file numbers"),
         ]
         for ok, message in checks:
